@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLENTZ — Packages</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:    #e02020;
+    --red2:   #ff4040;
+    --red3:   #ff1a1a;
+    --dim:    #1a0505;
+    --card:   #110202;
+    --border: #3a0808;
+    --border2:#6b1010;
+    --text:   #f0d0d0;
+    --muted:  #8a5050;
+    --white:  #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0000;
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 500;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCANLINE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(200,0,0,0.03) 2px,
+      rgba(200,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ── NAV ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border2);
+    background: rgba(10,0,0,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 4px;
+    color: var(--red2);
+    text-shadow: 0 0 20px rgba(255,64,64,0.6);
+  }
+  .logo span { color: var(--white); }
+
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--red2); }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 72px 24px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(220,0,0,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(54px, 10vw, 90px);
+    letter-spacing: 8px;
+    line-height: 0.9;
+    color: var(--white);
+    text-shadow: 0 0 40px rgba(224,32,32,0.4);
+  }
+
+  .hero-name em {
+    display: block;
+    font-style: normal;
+    color: var(--red2);
+    text-shadow: 0 0 60px rgba(255,64,64,0.7), 0 0 120px rgba(255,64,64,0.3);
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 18px;
+  }
+
+  .hero-divider {
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    margin: 24px auto 0;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 24px;
+    margin: 48px 0 24px;
+  }
+
+  .section-header .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border2), transparent);
+  }
+  .section-header .line.right {
+    background: linear-gradient(270deg, var(--border2), transparent);
+  }
+
+  .section-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 6px;
+    color: var(--red);
+  }
+
+  /* ── GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    padding: 0 20px 48px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px 22px 20px;
+    position: relative;
+    transition: border-color 0.25s, transform 0.2s;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .card:hover {
+    border-color: var(--border2);
+    transform: translateY(-3px);
+  }
+  .card:hover::before { opacity: 1; }
+
+  /* corner accent */
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 24px; height: 24px;
+    border-bottom: 1px solid var(--border2);
+    border-right: 1px solid var(--border2);
+  }
+
+  .card-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.7;
+  }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .features {
+    list-style: none;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #c09090;
+    letter-spacing: 0.5px;
+  }
+
+  .features li::before {
+    content: '';
+    display: block;
+    width: 5px; height: 5px;
+    background: var(--red);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 6px var(--red);
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .price-usd {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--red2);
+    letter-spacing: 1px;
+    text-shadow: 0 0 16px rgba(255,64,64,0.4);
+  }
+
+  .price-sep {
+    color: var(--border2);
+    font-size: 18px;
+  }
+
+  .price-inr {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    border: 1px solid var(--red);
+    border-radius: 2px;
+    color: var(--red2);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  .btn span { position: relative; z-index: 1; }
+
+  .btn:hover::before { transform: scaleX(1); }
+  .btn:hover { color: var(--white); box-shadow: 0 0 24px rgba(224,32,32,0.35); }
+
+  /* featured card */
+  .card.featured {
+    border-color: var(--red);
+    box-shadow: 0 0 30px rgba(224,32,32,0.1);
+  }
+  .card.featured::before { opacity: 1; }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 3px 8px;
+    background: var(--red);
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  footer a { color: var(--red); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 16px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 11px; }
+    .grid { padding: 0 12px 36px; gap: 12px; }
+    .hero { padding: 48px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">SOLENTZ<span>.</span></div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Skills</a>
+    <a href="#">Projects</a>
+    <a href="#" class="active">Packages</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <p class="hero-eyebrow">// Premium Minecraft Development</p>
+  <h1 class="hero-name">
+    SOLENTZ<br>
+    <em>PACKAGES</em>
+  </h1>
+  <p class="hero-sub">Excellence Redefined &nbsp;·&nbsp; Every Server, Built Right</p>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- ─── MINECRAFT SERVER DEVELOPMENT ─── -->
+<div class="section-header">
+  <div class="line"></div>
+  <h2>⚔ Minecraft Server Dev</h2>
+  <div class="line right"></div>
+</div>
+
+<div class="grid">
+
+  <div class="card featured">
+    <div class="badge">Most Popular</div>
+    <div class="card-title">Full Server Dev</div>
+    <ul class="features">
+      <li>Custom Game Modes</li>
+      <li>Lag-Free Config</li>
+      <li>Premium Maps</li>
+      <li>Rank System</li>
+      <li>Anti-DDoS</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$29.99</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹2,700</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">performance</div>
+    <div class="card-title">Optimization Only</div>
+    <ul class="features">
+      <li>20.0 TPS Fix</li>
+      <li>RAM Cleanup</li>
+      <li>JVM Flags</li>
+      <li>Entity Fix</li>
+      <li>DB Tune</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$6.99</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹630</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">admin</div>
+    <div class="card-title">Management Only</div>
+    <ul class="features">
+      <li>24/7 Monitoring</li>
+      <li>Weekly Backups</li>
+      <li>Staff Support</li>
+      <li>Plugin Updates</li>
+      <li>Error Logs</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$12.99</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹1,180</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">network</div>
+    <div class="card-title">Proxy Setup</div>
+    <ul class="features">
+      <li>Velocity Setup</li>
+      <li>Global Chat</li>
+      <li>Skin Restorer</li>
+      <li>Anti-Bot</li>
+      <li>IP Forwarding</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$0.99</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹90</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">lobby</div>
+    <div class="card-title">Hub Setup</div>
+    <ul class="features">
+      <li>Selector Menu</li>
+      <li>Lobby Protect</li>
+      <li>NPC Setup</li>
+      <li>Rank Prefix</li>
+      <li>Void Fall</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$4.99</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹450</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">plugins</div>
+    <div class="card-title">Plugins Setup</div>
+    <ul class="features">
+      <li>Installation</li>
+      <li>Config Cleanup</li>
+      <li>PlaceholderAPI</li>
+      <li>Data Saving</li>
+      <li>Permission Fix</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$3.49</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹320</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">config</div>
+    <div class="card-title">Configurations</div>
+    <ul class="features">
+      <li>YAML Fixing</li>
+      <li>Message Fix</li>
+      <li>Reward Config</li>
+      <li>Shop Pricing</li>
+      <li>GUI Design</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$2.49</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹225</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">network</div>
+    <div class="card-title">Proxies Connection</div>
+    <ul class="features">
+      <li>Server Linking</li>
+      <li>MySQL Sync</li>
+      <li>Global Ranks</li>
+      <li>Proxy Anti-DDoS</li>
+      <li>Redis Setup</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$1.29</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹118</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+</div>
+
+<!-- ─── GAME MODES ─── -->
+<div class="section-header">
+  <div class="line"></div>
+  <h2>🎮 Game Mode Setups</h2>
+  <div class="line right"></div>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="card-tag">pvp</div>
+    <div class="card-title">PvP Server Setup</div>
+    <ul class="features">
+      <li>KitPvP System</li>
+      <li>Combat Tag</li>
+      <li>Knockback Fix</li>
+      <li>Leaderboards</li>
+      <li>Bounty System</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$13.99</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹1,270</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card featured">
+    <div class="badge">Fan Fav</div>
+    <div class="card-title">LifeSteal Setup</div>
+    <ul class="features">
+      <li>Heart System</li>
+      <li>Revive Beacon</li>
+      <li>Combat Logging</li>
+      <li>Custom Recipes</li>
+      <li>Heart Withdraw</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$17.99</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹1,630</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">minigame</div>
+    <div class="card-title">Bedwars Setup</div>
+    <ul class="features">
+      <li>Multi-Arena</li>
+      <li>Shop UI</li>
+      <li>Team Selector</li>
+      <li>Generators</li>
+      <li>Map Reset</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$10.49</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹950</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">minigame</div>
+    <div class="card-title">MiniGames Setup</div>
+    <ul class="features">
+      <li>SkyWars / TNT</li>
+      <li>Win Rewards</li>
+      <li>Auto Start</li>
+      <li>Spectate Mode</li>
+      <li>Stat Tracking</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$6.99</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹630</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">competitive</div>
+    <div class="card-title">Duels Setup</div>
+    <ul class="features">
+      <li>1v1 Queue</li>
+      <li>Party System</li>
+      <li>Replay Link</li>
+      <li>Elo Ranks</li>
+      <li>Kit Editor</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$8.49</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹770</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+</div>
+
+<!-- ─── UTILITIES ─── -->
+<div class="section-header">
+  <div class="line"></div>
+  <h2>🔧 Utilities & Extras</h2>
+  <div class="line right"></div>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="card-tag">npc</div>
+    <div class="card-title">NPC's Setup</div>
+    <ul class="features">
+      <li>Skin / Trait</li>
+      <li>Click Actions</li>
+      <li>Mirroring</li>
+      <li>Dialogue</li>
+      <li>Pathfinding</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$0.89</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹80</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">display</div>
+    <div class="card-title">Holograms</div>
+    <ul class="features">
+      <li>Dynamic Stats</li>
+      <li>Line Animation</li>
+      <li>Icon Support</li>
+      <li>Auto Refresh</li>
+      <li>Multi-Page</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$0.79</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹72</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">perms</div>
+    <div class="card-title">LuckPerms Setup</div>
+    <ul class="features">
+      <li>Rank Hierarchy</li>
+      <li>Context Setup</li>
+      <li>Suffix / Prefix</li>
+      <li>Group Sync</li>
+      <li>Permission Nodes</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$0.45</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹40</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">kits</div>
+    <div class="card-title">Kits Setup</div>
+    <ul class="features">
+      <li>GUI Kit Selector</li>
+      <li>Cooldown Fix</li>
+      <li>Balanced Items</li>
+      <li>Permission Kits</li>
+      <li>NBT Tags</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$0.35</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹32</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">anticheat</div>
+    <div class="card-title">AntiCheat Setup</div>
+    <ul class="features">
+      <li>Vulcan / Grim</li>
+      <li>Silent Alerts</li>
+      <li>Discord Logs</li>
+      <li>VL Tuning</li>
+      <li>Auto Ban</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$1.79</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹162</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card">
+    <div class="card-tag">scripting</div>
+    <div class="card-title">Custom Skripts</div>
+    <ul class="features">
+      <li>Optimized Code</li>
+      <li>Custom GUI</li>
+      <li>Event Scripts</li>
+      <li>Admin Tools</li>
+      <li>Light Weight</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$0.89</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹80</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+  <div class="card featured">
+    <div class="badge">Premium</div>
+    <div class="card-title">Custom Plugin Dev</div>
+    <ul class="features">
+      <li>Java / Paper API</li>
+      <li>SQL Support</li>
+      <li>API Integration</li>
+      <li>Performance</li>
+      <li>NMS Support</li>
+    </ul>
+    <div class="price-row">
+      <span class="price-usd">$11.99</span>
+      <span class="price-sep">/</span>
+      <span class="price-inr">₹1,090</span>
+    </div>
+    <a href="#" class="btn"><span>ORDER NOW</span></a>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2025 <a href="#">SOLENTZWASTAKEN</a> &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; DM on Discord to Order</p>
+</footer>
+
+</body>
+</html>
